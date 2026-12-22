@@ -38,6 +38,7 @@ class Settings(ctx: Context, private val boot: Config) {
             Field("lock_entity", Type.TEXT, R.string.f_lock_entity, "mdi:lock"),
             Field("frigate_url", Type.TEXT, R.string.f_frigate_url, "mdi:web"),
             Field("camera", Type.TEXT, R.string.f_camera, "mdi:cctv"),
+            Field("camera_height", Type.NUMBER, R.string.f_camera_height, "mdi:image-size-select-large", 240, 1080, 60, "px", def = "360"),
             Field("timeout_sec", Type.NUMBER, R.string.f_timeout_sec, "mdi:timer-outline", 5, 600, 5, "s"),
             Field("hold_ms", Type.NUMBER, R.string.f_hold_ms, "mdi:gesture-tap-hold", 0, 10_000, 250, "ms"),
             Field("ha_label", Type.TEXT, R.string.f_ha_label, "mdi:label"),
@@ -122,6 +123,7 @@ class Settings(ctx: Context, private val boot: Config) {
     val lockEntity get() = raw("lock_entity")
     val frigateUrl get() = raw("frigate_url")
     val camera get() = raw("camera")
+    val cameraHeight get() = raw("camera_height").toIntOrNull() ?: 360
     val timeoutSec get() = raw("timeout_sec").toIntOrNull() ?: boot.timeoutSec
     val holdMs get() = raw("hold_ms").toIntOrNull() ?: boot.holdMs
     val haLabel get() = raw("ha_label").ifEmpty { "tv_menu" }

@@ -53,6 +53,7 @@
     <string name="f_doorbell_entity">Klingel-Entity</string>
     <string name="f_lock_entity">Schloss-Entity</string>
     <string name="f_frigate_url">Frigate-URL</string>
+    <string name="f_camera_height">Bildhöhe Livebild (px)</string>
     <string name="f_camera">Kamera</string>
     <string name="f_timeout_sec">Popup-Timeout</string>
     <string name="f_hold_ms">Halten zum Öffnen</string>
@@ -147,6 +148,8 @@
     <string name="web_lock">Türschloss</string>
     <string name="web_lock_note">(optional, für „Tür öffnen“)</string>
     <string name="web_frigate">Frigate-URL</string>
+    <string name="web_height_note">(240–1080; mehr als die Detect-Auflösung in Frigate kostet nur Bandbreite)</string>
+    <string name="web_bad_height">Die Bildhöhe muss zwischen 240 und 1080 liegen</string>
     <string name="web_camera">Kamera</string>
     <string name="web_sugg_loading">Vorschläge aus Home Assistant werden geladen …</string>
     <string name="web_save">Speichern</string>

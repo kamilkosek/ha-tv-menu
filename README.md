@@ -155,7 +155,7 @@ and MQTT notifications are described in [docs/menu-extensions.md](docs/menu-exte
 | Popup timeout | `60` s | closes automatically if nobody presses anything |
 | Hold to open | `2000` ms | how long OK must be held to open the door |
 
-The live view uses Frigate's MJPEG stream (5 fps, 360 px). Playback is only paused if something is playing, and resumes afterwards. No popup is
+The live view uses Frigate's MJPEG stream (5 fps, height adjustable per TV, default 360 px). Playback is only paused if something is playing, and resumes afterwards. No popup is
 shown while the screen is off.
 
 ## Settings in Home Assistant (MQTT)

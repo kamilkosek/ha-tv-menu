@@ -53,6 +53,7 @@
     <string name="f_doorbell_entity">Entidad del timbre</string>
     <string name="f_lock_entity">Entidad de la cerradura</string>
     <string name="f_frigate_url">URL de Frigate</string>
+    <string name="f_camera_height">Altura del vídeo (px)</string>
     <string name="f_camera">Cámara</string>
     <string name="f_timeout_sec">Tiempo de la ventana</string>
     <string name="f_hold_ms">Mantener para abrir</string>
@@ -147,6 +148,8 @@
     <string name="web_lock">Cerradura</string>
     <string name="web_lock_note">(opcional, para «Abrir puerta»)</string>
     <string name="web_frigate">URL de Frigate</string>
+    <string name="web_height_note">(240–1080; más que la resolución detect de Frigate solo gasta ancho de banda)</string>
+    <string name="web_bad_height">La altura del vídeo debe estar entre 240 y 1080</string>
     <string name="web_camera">Cámara</string>
     <string name="web_sugg_loading">Cargando sugerencias de Home Assistant …</string>
     <string name="web_save">Guardar</string>

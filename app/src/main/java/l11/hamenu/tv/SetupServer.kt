@@ -145,6 +145,10 @@ class SetupServer(
             when (key) {
                 "frigate_url" -> if (v.isNotEmpty() && !v.startsWith("http")) return err(400, res.getString(R.string.web_frigate_http))
                 "camera" -> {}
+                "camera_height" -> {
+                    if (v.isEmpty()) continue
+                    if (v.toIntOrNull() !in 240..1080) return err(400, res.getString(R.string.web_bad_height))
+                }
                 else -> if (!Settings.isEntityId(v)) return err(400, res.getString(R.string.web_bad_entity, v))
             }
             bell[key] = v.trimEnd('/')
@@ -325,6 +329,7 @@ class SetupServer(
             .replace("{{LOCK_ENTITY}}", esc(s.lockEntity))
             .replace("{{FRIGATE_URL}}", esc(s.frigateUrl))
             .replace("{{CAMERA}}", esc(s.camera))
+            .replace("{{CAMERA_HEIGHT}}", s.cameraHeight.toString())
     }
 
     /** Context whose resources use the phone's language (Accept-Language), else the TV's. */
@@ -354,6 +359,7 @@ class SetupServer(
             "DOORBELL_LOCK_ENTITY" to "lock_entity",
             "FRIGATE_URL" to "frigate_url",
             "DOORBELL_CAMERA" to "camera",
+            "CAMERA_HEIGHT" to "camera_height",
         )
         private val rnd = SecureRandom()
         private const val ALPHABET = "23456789abcdefghjkmnpqrstuvwxyz" // no 0/o, 1/l/i
@@ -368,7 +374,7 @@ class SetupServer(
             "bell_legend" to R.string.web_bell_legend, "bell_entity" to R.string.web_bell_entity,
             "bell_entity_note" to R.string.web_bell_entity_note, "lock" to R.string.web_lock,
             "lock_note" to R.string.web_lock_note, "camera" to R.string.web_camera,
-            "frigate" to R.string.web_frigate,
+            "frigate" to R.string.web_frigate, "height" to R.string.f_camera_height, "height_note" to R.string.web_height_note,
             "sugg_loading" to R.string.web_sugg_loading, "save" to R.string.web_save, "edit_entities" to R.string.web_edit_entities,
         )
         /** texts of editor.html */

@@ -38,6 +38,13 @@ class SideMenuOverlay(private val ctx: Context, private val ha: HaConnection, pr
     private var category: MenuCategory? = null
     private val customizations = EntityCustomizationStore(ctx)
     private var allEntities: List<HaEntity> = emptyList()
+    /** Last list from HA, shown right away on the next open; belongs to the labels in [cachedFor]. */
+    private var cached: List<HaEntity>? = null
+    private var cachedFor = ""
+    /** True until HA has confirmed the shown states; commands wait for that, navigation does not. */
+    private var stale = false
+    private var errorShown = false
+    private val clearError = Runnable { errorShown = false; setStatus(ha.status) }
     private val tiles = mutableMapOf<MenuCategory, View>()
     private val compact: Boolean get() = ctx.resources.displayMetrics.heightPixels / ctx.resources.displayMetrics.density < 570f
 
@@ -76,6 +83,9 @@ class SideMenuOverlay(private val ctx: Context, private val ha: HaConnection, pr
 
         setStatus(ha.status)
         ha.addStatusListener(statusListener)
+        val labels = cfg.haLabel + "\n" + cfg.favoriteLabel
+        stale = true
+        if (cachedFor == labels) cached?.let { render(customizations.applyTo(it)) }
         sub = ha.subscribe(JSONObject()
             .put("type", "render_template")
             .put("template", HaEntity.template(cfg.haLabel, cfg.favoriteLabel))
@@ -83,7 +93,7 @@ class SideMenuOverlay(private val ctx: Context, private val ha: HaConnection, pr
             when {
                 ev.has("error") -> setStatus(tr(R.string.menu_error, ev.optString("error")))
                 else -> runCatching { HaEntity.parseList(ev.opt("result")) }
-                    .onSuccess { setStatus(null); render(customizations.applyTo(it)) }
+                    .onSuccess { cached = it; cachedFor = labels; stale = false; setStatus(null); render(customizations.applyTo(it)) }
                     .onFailure { setStatus(tr(R.string.menu_unreadable)) }
             }
         }
@@ -91,6 +101,7 @@ class SideMenuOverlay(private val ctx: Context, private val ha: HaConnection, pr
 
     fun hide(animate: Boolean = true) {
         val panel = root ?: return
+        panel.removeCallbacks(clearError); errorShown = false
         picker = null; pickerEntityId = null
         root = null; list = null; status = null
         panelView = null; titleView = null; hintView = null
@@ -161,8 +172,18 @@ class SideMenuOverlay(private val ctx: Context, private val ha: HaConnection, pr
 
     private fun setStatus(msg: String?) {
         val s = status ?: return
+        if (msg == null && errorShown) return // let a command error stay readable
         s.text = msg ?: ""
         s.visibility = if (msg == null) View.GONE else View.VISIBLE
+    }
+
+    /** Shows a failed command for a few seconds, even if state updates arrive meanwhile. */
+    private fun showError(error: String?) {
+        val panel = root ?: return
+        setStatus(tr(R.string.menu_error, error ?: tr(R.string.unknown)))
+        errorShown = true
+        panel.removeCallbacks(clearError)
+        panel.postDelayed(clearError, 5000)
     }
 
     // ---------------------------------------------------------------- data → views
@@ -316,32 +337,31 @@ class SideMenuOverlay(private val ctx: Context, private val ha: HaConnection, pr
         if (isOk && ev.repeatCount > 0) return true
 
         val e = row.entity
-        val c = ha
-        if (e.unavailable) return true
+        if (e.unavailable || stale) return true
         when (e.kind) {
-            HaEntity.Kind.TOGGLE -> if (isOk) c.callService("homeassistant", "toggle", e.id)
+            HaEntity.Kind.TOGGLE -> if (isOk) send(row, "homeassistant", "toggle")
             HaEntity.Kind.TRIGGER -> if (isOk) when (e.domain) {
-                "button", "input_button" -> c.callService(e.domain, "press", e.id)
-                else -> c.callService(e.domain, "turn_on", e.id)
+                "button", "input_button" -> send(row, e.domain, "press")
+                else -> send(row, e.domain, "turn_on")
             }
             HaEntity.Kind.LIGHT -> when {
-                isOk -> c.callService("light", "toggle", e.id)
-                e.dimmable -> c.callService("light", "turn_on", e.id,
+                isOk -> send(row, "light", "toggle")
+                e.dimmable -> send(row, "light", "turn_on",
                     JSONObject().put("brightness_step_pct", if (isRight) 10 else -10))
             }
             HaEntity.Kind.COVER -> when {
-                isOk -> c.callService("cover", when (e.state) {
+                isOk -> send(row, "cover", when (e.state) {
                     "opening", "closing" -> "stop_cover"
                     "open" -> "close_cover"
                     else -> "open_cover"
-                }, e.id)
+                })
                 e.supportsPosition -> {
                     val pos = ((e.position ?: 0) + if (isRight) 10 else -10).coerceIn(0, 100)
                     row.entity = e.copy(position = pos) // so key repeats keep stepping
-                    c.callService("cover", "set_cover_position", e.id,
+                    send(row, "cover", "set_cover_position",
                         JSONObject().put("position", pos))
                 }
-                else -> c.callService("cover", if (isRight) "open_cover" else "close_cover", e.id)
+                else -> send(row, "cover", if (isRight) "open_cover" else "close_cover")
             }
             HaEntity.Kind.SELECT -> if (isOk) showPicker(row, e.options) else if (ev.repeatCount == 0) {
                 e.adjusted(if (isRight) 1 else -1)?.let { selectOption(row, it.state) }
@@ -363,6 +383,16 @@ class SideMenuOverlay(private val ctx: Context, private val ha: HaConnection, pr
         return true
     }
 
+    /** Sends a command without optimistic feedback; on failure the confirmed state and the error are shown. */
+    private fun send(row: Row, domain: String, service: String, data: JSONObject = JSONObject()) {
+        val id = row.entity.id
+        ha.callService(domain, service, id, data) { ok, error ->
+            if (ok || rows[id] !== row) return@callService
+            bind(row, row.confirmed)
+            showError(error)
+        }
+    }
+
     /** One pending write per entity; optimistic feedback, restored on HA errors. */
     private fun change(row: Row, next: HaEntity, service: String, data: JSONObject) {
         if (row.pending || row.entity.unavailable) return
@@ -374,7 +404,7 @@ class SideMenuOverlay(private val ctx: Context, private val ha: HaConnection, pr
             if (rows[next.id] !== row) return@callService
             if (!ok) {
                 bind(row, row.confirmed)
-                setStatus(tr(R.string.menu_error, error ?: tr(R.string.unknown)))
+                showError(error)
             } else if (row.confirmed != before) {
                 // Prefer a state update received during the service call.
                 bind(row, row.confirmed)

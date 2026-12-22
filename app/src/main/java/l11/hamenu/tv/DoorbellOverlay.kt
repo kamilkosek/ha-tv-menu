@@ -252,8 +252,8 @@ class DoorbellOverlay(private val ctx: Context, private val ha: HaConnection, pr
             clipToOutline = true
             background = GradientDrawable().apply { setColor(Color.BLACK); cornerRadius = dp(12).toFloat() }
             val source = preview
-            mjpeg = if (source != null) MjpegView(ctx, source.baseUrl, source.camera, source.token)
-                else MjpegView(ctx, cfg.frigateUrl, cfg.camera)
+            mjpeg = if (source != null) MjpegView(ctx, source.baseUrl, source.camera, source.token, cfg.cameraHeight)
+                else MjpegView(ctx, cfg.frigateUrl, cfg.camera, height = cfg.cameraHeight)
             addView(mjpeg, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
         }
         card.addView(videoFrame, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, videoH))

@@ -11,7 +11,7 @@ Menu label and favorites label are chosen per TV, in the editor (existing or new
 - Number/input_number: left/right adjusts by the configured step.
 - Camera: OK opens a preview. The HA camera proxy is used by default. Set an optional Frigate camera name to use the configured Frigate server directly. Back closes the preview; the configured doorbell timeout also applies. Actual doorbell events take priority and only the doorbell popup can open the configured lock.
 
-The doorbell preview uses native JPEG decoding and Frigate's multipart MJPEG API (5 FPS / 360 px), avoiding Fire TV WebView video compositing. Frigate's MJPEG endpoint adds processing load, so previews are intended for short on-demand viewing. The HA camera proxy depends on the camera integration.
+The doorbell preview uses native JPEG decoding and Frigate's multipart MJPEG API (5 FPS, height adjustable per TV, default 360 px; more than the detect resolution configured in Frigate adds no detail), avoiding Fire TV WebView video compositing. Frigate's MJPEG endpoint adds processing load, so previews are intended for short on-demand viewing. The HA camera proxy depends on the camera integration.
 
 ## MQTT notifications
 

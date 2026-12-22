@@ -53,6 +53,7 @@
     <string name="f_doorbell_entity">Encja dzwonka</string>
     <string name="f_lock_entity">Encja zamka</string>
     <string name="f_frigate_url">Adres URL Frigate</string>
+    <string name="f_camera_height">Wysokość obrazu na żywo (px)</string>
     <string name="f_camera">Kamera</string>
     <string name="f_timeout_sec">Czas wyświetlania okna</string>
     <string name="f_hold_ms">Przytrzymaj, aby otworzyć</string>
@@ -147,6 +148,8 @@
     <string name="web_lock">Zamek drzwi</string>
     <string name="web_lock_note">(opcjonalnie, do „Otwórz drzwi”)</string>
     <string name="web_frigate">Adres URL Frigate</string>
+    <string name="web_height_note">(240–1080; więcej niż rozdzielczość detect we Frigate tylko zużywa łącze)</string>
+    <string name="web_bad_height">Wysokość obrazu musi wynosić od 240 do 1080</string>
     <string name="web_camera">Kamera</string>
     <string name="web_sugg_loading">Wczytywanie podpowiedzi z Home Assistant …</string>
     <string name="web_save">Zapisz</string>

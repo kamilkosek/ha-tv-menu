@@ -71,6 +71,8 @@
         <div class="small" style="flex:0 0 140px"><label for="cam">{{t:camera}}</label>
           <input id="cam" name="DOORBELL_CAMERA" value="{{CAMERA}}" list="dl_cam" placeholder="front_door" autocapitalize="off"></div>
       </div>
+      <label for="cam_h">{{t:height}} <small>{{t:height_note}}</small></label>
+      <input id="cam_h" name="CAMERA_HEIGHT" type="number" min="240" max="1080" step="1" value="{{CAMERA_HEIGHT}}" inputmode="numeric">
       <div class="hint" id="sugg">{{t:sugg_loading}}</div>
       <datalist id="dl_bell"></datalist><datalist id="dl_lock"></datalist><datalist id="dl_cam"></datalist>
     </fieldset>

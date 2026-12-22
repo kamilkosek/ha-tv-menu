@@ -53,6 +53,7 @@
     <string name="f_doorbell_entity">Entité sonnette</string>
     <string name="f_lock_entity">Entité serrure</string>
     <string name="f_frigate_url">URL Frigate</string>
+    <string name="f_camera_height">Hauteur de la vidéo (px)</string>
     <string name="f_camera">Caméra</string>
     <string name="f_timeout_sec">Délai du popup</string>
     <string name="f_hold_ms">Maintenir pour ouvrir</string>
@@ -147,6 +148,8 @@
     <string name="web_lock">Serrure</string>
     <string name="web_lock_note">(facultatif, pour « Ouvrir la porte »)</string>
     <string name="web_frigate">URL Frigate</string>
+    <string name="web_height_note">(240–1080 ; au-delà de la résolution detect de Frigate, cela ne coûte que de la bande passante)</string>
+    <string name="web_bad_height">La hauteur de la vidéo doit être comprise entre 240 et 1080</string>
     <string name="web_camera">Caméra</string>
     <string name="web_sugg_loading">Chargement des suggestions depuis Home Assistant …</string>
     <string name="web_save">Enregistrer</string>

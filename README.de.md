@@ -161,7 +161,7 @@ und MQTT-Benachrichtigungen stehen in [docs/menu-extensions.md](docs/menu-extens
 | Popup-Timeout | `60` s | schließt automatisch, wenn niemand etwas drückt |
 | Halten zum Öffnen | `2000` ms | so lange muss OK gehalten werden, damit die Tür aufgeht |
 
-Das Livebild kommt als MJPEG-Stream aus Frigate (5 Bilder/s, 360 px). Die Wiedergabe wird nur pausiert, wenn gerade etwas läuft,
+Das Livebild kommt als MJPEG-Stream aus Frigate (5 Bilder/s, Bildhöhe pro TV einstellbar, Standard 360 px). Die Wiedergabe wird nur pausiert, wenn gerade etwas läuft,
 und nach dem Schließen fortgesetzt. Bei ausgeschaltetem Bildschirm erscheint kein Popup.
 
 ## Einstellungen in Home Assistant (MQTT)

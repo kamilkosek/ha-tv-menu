@@ -54,6 +54,7 @@
     <string name="f_doorbell_entity">Doorbell entity</string>
     <string name="f_lock_entity">Lock entity</string>
     <string name="f_frigate_url">Frigate URL</string>
+    <string name="f_camera_height">Live view height (px)</string>
     <string name="f_camera">Camera</string>
     <string name="f_timeout_sec">Popup timeout</string>
     <string name="f_hold_ms">Hold to open</string>
@@ -148,6 +149,8 @@
     <string name="web_lock">Door lock</string>
     <string name="web_lock_note">(optional, for “Open door”)</string>
     <string name="web_frigate">Frigate URL</string>
+    <string name="web_height_note">(240–1080; more than the detect resolution in Frigate only costs bandwidth)</string>
+    <string name="web_bad_height">The live view height must be between 240 and 1080</string>
     <string name="web_camera">Camera</string>
     <string name="web_sugg_loading">Loading suggestions from Home Assistant …</string>
     <string name="web_save">Save</string>
